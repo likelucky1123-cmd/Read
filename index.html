@@ -3,7 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>沉浸式專屬小說閱讀器</title>
+    <title>Moonlight_童話鎮</title>
+    <!-- 加入專屬 App 圖標 -->
+    <link rel="icon" href="IMG_5505.jpeg">
+    <link rel="apple-touch-icon" href="IMG_5505.jpeg">
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -62,7 +66,7 @@
             <div id="login-section" class="transition-all duration-300 transform translate-x-0">
                 <div class="text-center mb-8">
                     <i class="fa-solid fa-book text-4xl text-custom-purple-600 mb-3 drop-shadow-md"></i>
-                    <h2 class="text-2xl font-bold text-custom-purple-800">專屬小說書架</h2>
+                    <h2 class="text-2xl font-bold text-custom-purple-800">Moonlight_童話鎮</h2>
                     <p class="text-sm text-custom-purple-500 mt-1">登入以繼續您的閱讀旅程</p>
                 </div>
                 <form id="login-form" class="space-y-5">
@@ -108,7 +112,7 @@
                     </div>
                     <div id="reg-error" class="text-red-500 text-sm font-bold hidden text-center"></div>
                     <button type="submit" class="w-full bg-custom-purple-600 hover:bg-custom-purple-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition-transform active:scale-95 flex justify-center items-center mt-2">
-                        <span id="reg-btn-text">註冊</span>
+                        <span id="reg-btn-text">註冊帳號</span>
                         <i id="reg-spinner" class="fa-solid fa-circle-notch fast-spin ml-2 hidden"></i>
                     </button>
                 </form>
@@ -127,7 +131,7 @@
                     <div class="bg-custom-purple-200 text-custom-purple-700 w-8 h-8 rounded-lg flex items-center justify-center mr-2 shadow-inner">
                         <i class="fa-solid fa-book-open"></i>
                     </div>
-                    <span id="header-title">我的書架</span>
+                    <span id="header-title">Moonlight_童話鎮</span>
                 </h1>
                 <div class="flex items-center gap-3">
                     <button id="btn-back" class="hidden text-sm font-bold text-custom-purple-600 hover:bg-custom-purple-100 px-3 py-1.5 rounded-lg transition-colors">
@@ -149,7 +153,7 @@
         <main class="flex-1 overflow-y-auto w-full relative bg-slate-50/30" id="main-scroll-area">
             <div class="max-w-5xl mx-auto px-4 pt-6 pb-28 md:py-8 md:pb-28 w-full">
                 
-                <!-- 視圖 1: 分類總覽首頁 -->
+                <!-- 視圖 1: 分類總覽首頁 (Categories Dashboard) -->
                 <div id="view-categories" class="view-section">
                     
                     <!-- 閱讀統計與背景卡片 -->
@@ -181,7 +185,7 @@
                     <!-- 標題與搜尋按鈕 -->
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-xl font-bold text-custom-purple-800 flex items-center gap-2">
-                            <i class="fa-solid fa-layer-group text-custom-purple-500"></i> 我的分類
+                            <i class="fa-solid fa-layer-group text-custom-purple-500"></i> 我的書架
                         </h3>
                         <button onclick="window.app.toggleSearch()" class="text-custom-purple-500 hover:text-custom-purple-700 w-10 h-10 rounded-full hover:bg-custom-purple-100 flex items-center justify-center transition-colors shadow-sm">
                             <i class="fa-solid fa-magnifying-glass text-lg"></i>
@@ -196,7 +200,6 @@
                         </div>
                     </div>
 
-                    <!-- 分類網格 (強制設定 2:3 比例) -->
                     <div id="categories-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
                         <!-- 動態生成分類資料夾 -->
                     </div>
@@ -221,7 +224,7 @@
                         </div>
                     </div>
 
-                    <!-- 小說網格 (強制設定 2:3 比例) -->
+                    <!-- 小說網格 -->
                     <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5">
                         <!-- 動態生成小說卡片 -->
                     </div>
@@ -234,7 +237,7 @@
                 </div>
 
                 <!-- 視圖 3: 新增/編輯小說表單 (Add Novel) -->
-                <div id="view-novel-form" class="view-section hidden max-w-2xl mx-auto">
+                <div id="view-novel-form" class="view-section hidden max-w-2xl mx-auto pb-10">
                     <div class="bg-white rounded-3xl shadow-sm border border-custom-purple-100 p-6 md:p-8">
                         <h2 id="novel-form-title" class="text-xl font-bold text-custom-purple-800 mb-6 flex items-center gap-2 border-b border-custom-purple-50 pb-4">
                             <i class="fa-solid fa-book-medical text-custom-purple-500"></i> 設定小說資訊
@@ -289,17 +292,16 @@
                 </div>
 
                 <!-- 視圖 4: 小說目錄與詳情 (Novel Detail / Chapters) -->
-                <div id="view-novel-detail" class="view-section hidden max-w-3xl mx-auto">
+                <div id="view-novel-detail" class="view-section hidden max-w-3xl mx-auto pb-10">
                     <div class="bg-white rounded-3xl shadow-sm border border-custom-purple-100 p-5 md:p-6 mb-6 flex gap-4 md:gap-6 items-start relative overflow-hidden">
                         <div class="absolute -right-20 -top-20 w-64 h-64 bg-custom-purple-100 rounded-full opacity-50 blur-3xl pointer-events-none"></div>
                         
-                        <!-- 加大的封面圖片 -->
+                        <!-- 放大封面圖片 -->
                         <div class="w-32 h-48 md:w-40 md:h-60 shrink-0 rounded-lg overflow-hidden shadow-lg bg-custom-purple-200 flex items-center justify-center border border-custom-purple-300 z-10 animate-fade-in-up">
                             <img id="detail-cover" src="" class="w-full h-full object-cover hidden">
                             <i id="detail-cover-icon" class="fa-solid fa-book-open text-custom-purple-400 text-4xl md:text-5xl"></i>
                         </div>
                         
-                        <!-- 右側小說詳情欄位 -->
                         <div class="flex-1 z-10 flex flex-col min-h-[12rem] md:min-h-[15rem]">
                             <div class="flex items-center gap-2 mb-1">
                                 <span id="detail-category" class="bg-custom-purple-100 text-custom-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-full">分類</span>
@@ -308,7 +310,7 @@
                             <p id="detail-author" class="text-xs md:text-sm font-bold text-custom-purple-500 mb-2">作者名字</p>
                             <p id="detail-desc" class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">簡介內容...</p>
                             
-                            <!-- 繼續閱讀與原文連結：上下排版，同時微縮尺寸保證不撐爆外層區塊 -->
+                            <!-- 按鈕區塊：並排且不佔空間 -->
                             <div class="flex flex-col gap-2 mt-auto w-full max-w-[160px] md:max-w-[200px]">
                                 <button onclick="window.app.continueReading()" class="bg-custom-purple-600 hover:bg-custom-purple-700 text-white py-1.5 px-3 rounded-lg text-[11px] md:text-xs font-bold shadow transition-colors flex items-center justify-center gap-1.5 w-full shrink-0">
                                     <i class="fa-solid fa-book-open-reader"></i> 繼續閱讀
@@ -435,7 +437,7 @@
     </div>
 
     <!-- ==========================================
-         個人資料設定 Modal (已徹底刪除自訂 API 輸入框)
+         個人資料設定 Modal 
          ========================================== -->
     <div id="profile-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm transition-opacity">
         <div class="bg-white rounded-3xl w-full max-w-md flex flex-col shadow-2xl overflow-hidden border border-custom-purple-100">
@@ -494,7 +496,7 @@
     </script>
 
     <!-- ==========================================
-         核心腳本 (Firebase + 交互邏輯)
+         核心腳本
          ========================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -532,6 +534,8 @@
             editingCategoryName: '',
             isCategoryFromSelect: false
         };
+
+        let tempNovelCover = null;
 
         // Alert
         window.app.showAlert = (message, type = 'error') => {
@@ -638,6 +642,8 @@
             const views = ['categories', 'library', 'novel-form', 'novel-detail', 'chapter-form', 'reader'];
             views.forEach(v => document.getElementById(`view-${v}`).classList.add('hidden'));
             const fab = document.getElementById('btn-fab-add'), btnBack = document.getElementById('btn-back');
+            const headerTitle = document.getElementById('header-title');
+            
             document.getElementById('main-scroll-area').scrollTop = 0;
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
             window.app.closeAllSwipes();
@@ -646,9 +652,11 @@
             switch(viewName) {
                 case 'categories': 
                     fab.classList.remove('hidden'); btnBack.classList.add('hidden'); 
+                    headerTitle.textContent = "Moonlight_童話鎮";
                     break;
                 case 'library': 
                     fab.classList.remove('hidden'); btnBack.classList.remove('hidden'); btnBack.onclick = () => window.app.switchView('categories'); 
+                    headerTitle.textContent = window.app.currentCategory;
                     renderLibrary(); 
                     break;
                 case 'novel-form': 
@@ -707,14 +715,21 @@
 
         // 儀表板
         function renderCategoriesDashboard() {
-            if(!window.app.profile.categories) return;
+            let profileCats = window.app.profile.categories;
+            if(!profileCats || !Array.isArray(profileCats)) profileCats = ['未分類'];
+
             const total = window.app.novels.length, liked = window.app.novels.filter(n => n.isLiked).length, favorited = window.app.novels.filter(n => n.isFavorited).length;
             document.getElementById('stat-total-books').textContent = total; document.getElementById('stat-liked-books').textContent = liked; document.getElementById('stat-favorited-books').textContent = favorited;
 
-            const allCats = new Set(window.app.profile.categories || ['未分類']);
+            const allCats = new Set(profileCats);
             window.app.novels.forEach(n => { if (n.category) allCats.add(n.category); else allCats.add('未分類'); });
+            
             const queryText = window.app.searchQueryDashboard || '';
-            const displayCategories = Array.from(allCats).filter(cat => { if(!queryText) return true; if(cat.toLowerCase().includes(queryText)) return true; return window.app.novels.some(n => (n.category || '未分類') === cat && (n.title.toLowerCase().includes(queryText) || (n.author && n.author.toLowerCase().includes(queryText)))); });
+            const displayCategories = Array.from(allCats).filter(cat => {
+                if(!queryText) return true;
+                if(cat.toLowerCase().includes(queryText)) return true;
+                return window.app.novels.some(n => (n.category || '未分類') === cat && (n.title.toLowerCase().includes(queryText) || (n.author && n.author.toLowerCase().includes(queryText))));
+            });
 
             document.getElementById('categories-grid').innerHTML = displayCategories.map(cat => {
                 const count = window.app.novels.filter(n => (n.category || '未分類') === cat).length;
@@ -868,7 +883,7 @@
                 if (window.app.currentNovelId) { await updateDoc(doc(db, 'artifacts', APP_ID, 'users', window.app.currentUser.uid, 'novels', window.app.currentNovelId), novelData); } 
                 else { novelData.createdAt = Date.now(); novelData.isLiked = false; novelData.isFavorited = false; await addDoc(collection(db, 'artifacts', APP_ID, 'users', window.app.currentUser.uid, 'novels'), novelData); } 
                 window.app.currentCategory = novelData.category; window.app.currentLibraryMode = 'category'; window.app.switchView('library'); 
-            } catch(e) { window.app.showAlert("儲存失敗"); } finally { btn.textContent = "儲存設定"; } 
+            } catch(e) { window.app.showAlert("儲存失敗"); } finally { btn.textContent = "儲存小說設定"; } 
         });
 
         // ==========================================
@@ -904,7 +919,7 @@
 
         function renderChapters() {
             const list = document.getElementById('chapter-list');
-            if (window.app.chapters.length === 0) { list.innerHTML = '<div class="text-center py-10 text-custom-purple-400 text-sm font-bold">尚未新增任何章節，點擊上方「新章節」開始導入內容吧！</div>'; return; }
+            if (window.app.chapters.length === 0) { list.innerHTML = '<div class="text-center py-10 text-custom-purple-400 text-sm font-bold">尚未新增任何章節，點擊上方「新章節」開始導入吧！</div>'; return; }
             
             if (window.app.isSortingMode) {
                 list.innerHTML = window.app.chapters.map((ch, idx) => `
@@ -958,7 +973,7 @@
 
         window.app.deleteChapter = (e, chId) => {
             e.stopPropagation(); const ch = window.app.chapters.find(x => x.id === chId); if (!ch) return;
-            window.app.showDeleteConfirm("確定刪除此章節嗎？", `這會永久移除「${ch.title}」的內容！`, async () => { try { await deleteDoc(doc(db, 'artifacts', APP_ID, 'users', window.app.currentUser.uid, 'novels', window.app.currentNovelId, 'chapters', chId)); } catch(err) { window.app.showAlert("刪除失敗"); } });
+            window.app.showDeleteConfirm(`刪除章節？`, `確定要刪除「${ch.title}」嗎？`, async () => { try { await deleteDoc(doc(db, 'artifacts', APP_ID, 'users', window.app.currentUser.uid, 'novels', window.app.currentNovelId, 'chapters', chId)); } catch(err) { window.app.showAlert("刪除失敗"); } });
         };
 
         window.app.openChapterForm = (chapterId = null) => {
@@ -1017,4 +1032,5 @@
     </script>
 </body>
 </html>
+
 
