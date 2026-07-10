@@ -296,7 +296,6 @@
                     <div class="bg-white rounded-3xl shadow-sm border border-custom-purple-100 p-5 md:p-6 mb-6 flex gap-4 md:gap-6 items-start relative overflow-hidden">
                         <div class="absolute -right-20 -top-20 w-64 h-64 bg-custom-purple-100 rounded-full opacity-50 blur-3xl pointer-events-none"></div>
                         
-                        <!-- 放大封面圖片 -->
                         <div class="w-32 h-48 md:w-40 md:h-60 shrink-0 rounded-lg overflow-hidden shadow-lg bg-custom-purple-200 flex items-center justify-center border border-custom-purple-300 z-10 animate-fade-in-up">
                             <img id="detail-cover" src="" class="w-full h-full object-cover hidden">
                             <i id="detail-cover-icon" class="fa-solid fa-book-open text-custom-purple-400 text-4xl md:text-5xl"></i>
@@ -310,7 +309,6 @@
                             <p id="detail-author" class="text-xs md:text-sm font-bold text-custom-purple-500 mb-2">作者名字</p>
                             <p id="detail-desc" class="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-4">簡介內容...</p>
                             
-                            <!-- 按鈕區塊：並排且不佔空間 -->
                             <div class="flex flex-col gap-2 mt-auto w-full max-w-[160px] md:max-w-[200px]">
                                 <button onclick="window.app.continueReading()" class="bg-custom-purple-600 hover:bg-custom-purple-700 text-white py-1.5 px-3 rounded-lg text-[11px] md:text-xs font-bold shadow transition-colors flex items-center justify-center gap-1.5 w-full shrink-0">
                                     <i class="fa-solid fa-book-open-reader"></i> 繼續閱讀
@@ -361,6 +359,7 @@
                 <div id="view-reader" class="view-section hidden max-w-3xl mx-auto w-full transition-colors duration-300 rounded-3xl overflow-hidden shadow-lg border border-custom-purple-100 reader-theme-light mb-10">
                     <div class="bg-black/5 flex justify-between items-center px-4 py-2 border-b border-black/10">
                         <div class="text-xs font-bold opacity-60 truncate max-w-[50%]" id="reader-book-title">書名</div>
+                        
                         <div class="flex items-center gap-1 bg-black/5 rounded-lg p-1">
                             <button onclick="window.app.changeFontSize(-1)" class="w-8 h-8 rounded flex items-center justify-center hover:bg-black/10 font-bold text-sm" title="縮小字體">A-</button>
                             <button onclick="window.app.changeFontSize(1)" class="w-8 h-8 rounded flex items-center justify-center hover:bg-black/10 font-bold text-lg" title="放大字體">A+</button>
@@ -824,8 +823,8 @@
                                 ${n.cover ? `<img src="${n.cover}" class="w-full h-full object-cover">` : `<div class="w-full h-full flex items-center justify-center text-custom-purple-400 opacity-50"><i class="fa-solid fa-book text-4xl"></i></div>`}
                                 <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors pointer-events-none"></div>
                                 <div class="absolute top-2 right-2 flex flex-col gap-2 z-20">
-                                    <button onclick="window.app.toggleNovelState(event, '${n.id}', 'isLiked')" class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center ${n.isLiked ? 'text-red-500' : 'text-slate-300 hover:text-red-400'} hover:scale-110 transition-transform" title="加入喜歡"><i class="fa-solid fa-heart text-xs md:text-sm"></i></button>
-                                    <button onclick="window.app.toggleNovelState(event, '${n.id}', 'isFavorited')" class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center ${n.isFavorited ? 'text-yellow-500' : 'text-slate-300 hover:text-yellow-400'} hover:scale-110 transition-transform" title="加入收藏"><i class="fa-solid fa-bookmark text-xs md:text-sm"></i></button>
+                                    <button onclick="window.app.toggleNovelState(event, '${n.id}', 'isLiked')" class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center hover:scale-110 transition-transform" title="${n.isLiked ? '取消喜歡' : '加入喜歡'}"><i class="${n.isLiked ? 'fa-solid text-red-500' : 'fa-regular text-slate-400 hover:text-red-400'} fa-heart text-xs md:text-sm"></i></button>
+                                    <button onclick="window.app.toggleNovelState(event, '${n.id}', 'isFavorited')" class="w-6 h-6 md:w-8 md:h-8 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center hover:scale-110 transition-transform" title="${n.isFavorited ? '取消收藏' : '加入收藏'}"><i class="${n.isFavorited ? 'fa-solid text-yellow-500' : 'fa-regular text-slate-400 hover:text-yellow-400'} fa-bookmark text-xs md:text-sm"></i></button>
                                 </div>
                             </div>
                             <div class="px-1 mt-1 shrink-0 h-10">
@@ -839,7 +838,15 @@
             }
         }
 
-        window.app.toggleNovelState = async (e, novelId, field) => { e.stopPropagation(); if(!window.app.currentUser) return; const novel = window.app.novels.find(n => n.id === novelId); if(!novel) return; try { await updateDoc(doc(db, 'artifacts', APP_ID, 'users', window.app.currentUser.uid, 'novels', novelId), { [field]: !novel[field] }); } catch(err) { } };
+        window.app.toggleNovelState = async (e, novelId, field) => { 
+            e.stopPropagation(); 
+            if(!window.app.currentUser) return; 
+            const novel = window.app.novels.find(n => n.id === novelId); 
+            if(!novel) return; 
+            try { 
+                await updateDoc(doc(db, 'artifacts', APP_ID, 'users', window.app.currentUser.uid, 'novels', novelId), { [field]: !novel[field] }); 
+            } catch(err) { window.app.showAlert("狀態切換失敗"); } 
+        };
         
         window.app.openNovelForm = (novelId = null) => {
             if (novelId) { 
